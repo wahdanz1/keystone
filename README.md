@@ -59,6 +59,15 @@ A local-first desktop vault for API keys, dev snippets, commands, and reference 
 - **Clipboard:** [tauri-plugin-clipboard-manager](https://github.com/tauri-apps/plugins-workspace/tree/v2/plugins/clipboard-manager) + Win32 native path for Win+V exclusion
 - **Theme:** OKLCH tokens defined once in `globals.css`, propagating across all primitives
 
+## Install
+
+Windows only for now. Download the latest installer from [Releases](https://github.com/wahdanz1/keystone/releases/latest):
+
+- `Keystone_<version>_x64-setup.exe` — per-user install, no admin needed
+- `Keystone_<version>_x64_en-US.msi` — machine-wide install
+
+The installers are unsigned, so SmartScreen warns on first run: click *More info → Run anyway*.
+
 ## Development
 
 ### Prerequisites
@@ -83,7 +92,9 @@ pnpm tauri build
 
 Outputs an `.msi` and `.exe` installer under `src-tauri/target/release/bundle/`.
 
-> **Note on Windows SmartScreen:** unsigned builds will trigger a "Microsoft Defender SmartScreen prevented an unrecognized app from starting" dialog the first time you run them. Click *More info → Run anyway*. Code signing certificates from a CA (Sectigo, DigiCert, etc.) skip this — but for personal use, the warning is a one-time annoyance.
+### Release
+
+Push a `v<version>` tag matching the version in `tauri.conf.json`. The [release workflow](.github/workflows/release.yml) builds both Windows installers and attaches them to a draft GitHub release for review before publishing.
 
 ## License
 
