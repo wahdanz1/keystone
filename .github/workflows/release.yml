@@ -14,6 +14,17 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
+      - name: Check tag matches app version
+        shell: pwsh
+        env:
+          TAG: ${{ github.ref_name }}
+        run: |
+          $version = (Get-Content src-tauri/tauri.conf.json -Raw | ConvertFrom-Json).version
+          if ($env:TAG -ne "v$version") {
+            Write-Error "Tag $env:TAG does not match tauri.conf.json version $version"
+            exit 1
+          }
+
       - uses: pnpm/action-setup@v4
         with:
           version: 12.21.0
